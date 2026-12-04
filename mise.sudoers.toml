@@ -1,0 +1,17 @@
+[bootstrap.packages]
+"apt:sudo" = "latest"
+
+[bootstrap.groups.sudoers]
+
+[bootstrap.directories."/etc/sudoers.d"]
+owner = "root"
+group = "root"
+mode = "0700"
+
+[bootstrap.files."/etc/sudoers.d/group-sudoers"]
+owner = "root"
+group = "root"
+mode = "0600"
+content = """
+%sudoers ALL=(ALL:ALL) NOPASSWD:ALL
+"""
