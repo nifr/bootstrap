@@ -31,7 +31,7 @@ content = '''
 AllowUsers {{ repeat.item }}
 '''
 
-[bootstrap.files."/etc/sudoers.d/user-{{ repeat.item }}"]
+[bootstrap.repeat.per-user.files."/etc/sudoers.d/user-{{ repeat.item }}"]
 os = "linux"
 state = "present"
 owner = "root"
