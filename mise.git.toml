@@ -1,0 +1,5 @@
+[bootstrap.apt.sources]
+git-core = { ppa = "git-core/ppa" }
+
+[bootstrap.packages]
+"apt:git" = "latest"
