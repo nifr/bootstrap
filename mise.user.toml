@@ -20,7 +20,7 @@ owner = "{{ repeat.item }}"
 mode = "0600"
 source = "./keys/{{ repeat.item }}.pub"
 
-[bootstrap.repeat.per-user.files."/etc/sshd/sshd_config.d/40-allow-user-{{ repeat.item }}.conf"]
+[bootstrap.repeat.per-user.files."/etc/ssh/sshd_config.d/40-allow-user-{{ repeat.item }}.conf"]
 os = "linux"
 state = "present"
 owner = "{{ repeat.item }}"
