@@ -1,0 +1,2 @@
+# renovate: datasource=github-releases depName=mise packageName=jdx/mise
+min_version = "2026.12.2"
