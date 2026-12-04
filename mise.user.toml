@@ -1,0 +1,43 @@
+#:tombi schema.strict = false
+
+[bootstrap.repeat.per-user]
+for_each = [
+  "nifr",
+]
+
+[bootstrap.repeat.per-user.directories."/home/{{ repeat.item }}/.ssh"]
+os = "linux"
+state = "present"
+owner = "{{ repeat.item }}"
+# group = ".."
+mode = "0700"
+
+[bootstrap.repeat.per-user.files."/home/{{ repeat.item }}/.ssh/authorized_keys"]
+os = "linux"
+state = "present"
+owner = "{{ repeat.item }}"
+# group = ".."
+mode = "0600"
+source = "./keys/{{ repeat.item }}.pub"
+
+[bootstrap.repeat.per-user.files."/etc/sshd/sshd_config.d/40-allow-user-{{ repeat.item }}.conf"]
+os = "linux"
+state = "present"
+owner = "{{ repeat.item }}"
+# group = ".."
+mode = "0644"
+template = true
+content = '''
+AllowUsers {{ repeat.item }}
+'''
+
+[bootstrap.files."/etc/sudoers.d/user-{{ repeat.item }}"]
+os = "linux"
+state = "present"
+owner = "root"
+group = "root"
+mode = "0600"
+template = true
+content = '''
+{{ repeat.item }} ALL=(ALL:ALL) NOPASSWD:ALL
+'''
